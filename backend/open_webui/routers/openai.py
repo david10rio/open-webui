@@ -21,7 +21,7 @@ from open_webui.config import (
     CACHE_DIR,
 )
 
-from open_webui.models.groups import Group
+from open_webui.models.groups import Groups
 
 from open_webui.env import (
     MODELS_CACHE_TTL,
@@ -825,7 +825,7 @@ async def generate_chat_completion(
                 "X-OpenWebUI-User-Id": user.id,
                 "X-OpenWebUI-User-Email": user.email,
                 # "X-OpenWebUI-User-Groups": ",".join(g.name for g in (user.groups or [])),
-                "X-OpenWebUI-User-Groups": Groups.get_groups_by_member_id(user.id),
+                "X-OpenWebUI-User-Groups": ",".join(g.name for g in (Groups.get_groups_by_member_id(user.id) or [])), 
                 "X-OpenWebUI-User-Role": user.role,
                 **(
                     {"X-OpenWebUI-Chat-Id": metadata.get("chat_id")}
@@ -948,7 +948,7 @@ async def embeddings(request: Request, form_data: dict, user):
                         "X-OpenWebUI-User-Id": user.id,
                         "X-OpenWebUI-User-Email": user.email,
                         # "X-OpenWebUI-User-Groups": ",".join(g.name for g in (user.groups or [])),
-                        "X-OpenWebUI-User-Groups": Groups.get_groups_by_member_id(user.id),
+                        "X-OpenWebUI-User-Groups": ",".join(g.name for g in (Groups.get_groups_by_member_id(user.id) or [])), 
                         "X-OpenWebUI-User-Role": user.role,
                     }
                     if ENABLE_FORWARD_USER_INFO_HEADERS and user
